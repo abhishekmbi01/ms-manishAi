@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MS Manish AI Assistant</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#eef2f7;
+    padding:20px;
+}
+
+.chat-container{
+    max-width:900px;
+    margin:auto;
+    background:#fff;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 8px 25px rgba(0,0,0,.15);
+}
+
+.header{
+    background:linear-gradient(135deg,#0066ff,#003cb3);
+    color:#fff;
+    padding:25px;
+}
+
+.logo-box{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.logo{
+    width:90px;
+    height:90px;
+    background:#fff;
+    border-radius:50%;
+    padding:8px;
+    object-fit:contain;
+}
+
+.header h1{
+    font-size:36px;
+}
+
+.header p{
+    margin-top:5px;
+    font-size:16px;
+}
+
+#chat{
+    height:500px;
+    overflow-y:auto;
+    padding:20px;
+    background:#f8f9fb;
+}
+
+.bot{
+    background:#ececec;
+    padding:15px;
+    border-radius:12px;
+    margin-bottom:10px;
+    line-height:1.6;
+}
+
+.user{
+    background:#0066ff;
+    color:white;
+    padding:15px;
+    border-radius:12px;
+    margin-bottom:10px;
+    text-align:right;
+}
+
+.input-box{
+    display:flex;
+    gap:10px;
+    padding:15px;
+    border-top:1px solid #ddd;
+}
+
+input{
+    flex:1;
+    padding:15px;
+    border:1px solid #ccc;
+    border-radius:10px;
+    font-size:16px;
+}
+
+button{
+    background:#0066ff;
+    color:white;
+    border:none;
+    padding:15px 25px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.whatsapp{
+    display:block;
+    margin:0 15px 15px;
+    background:#25D366;
+    color:white;
+    text-decoration:none;
+    text-align:center;
+    padding:15px;
+    border-radius:10px;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="chat-container">
+
+<div class="header">
+<div class="logo-box">
+<img src="logo.png" class="logo">
+
+<div>
+<h1>MS Manish AI Assistant</h1>
+<p>Aapka Digital Sahayak | Admission | Scholarship | Result | CTET | SSC | Railway</p>
+</div>
+</div>
+</div>
+
+<div id="chat">
+
+<div class="bot">
+🙏 Namaste! Main MS Manish AI Assistant hoon.<br><br>
+
+Main aapko in services ki jankari de sakta hoon:<br>
+
+✅ Admission<br>
+✅ Scholarship<br>
+✅ Result<br>
+✅ CTET<br>
+✅ SSC<br>
+✅ Railway<br>
+✅ Student Credit Card<br>
+✅ Online Form Services
+</div>
+
+</div>
+
+<div class="input-box">
+<input type="text" id="msg" placeholder="Apna prashn likhiye...">
+<button onclick="sendMessage()">Send</button>
+</div>
+
+<a class="whatsapp"
+href="https://wa.me/919229288090"
+target="_blank">
+📱 WhatsApp Chat
+</a>
+
+</div>
+
+<script>
+
+function sendMessage(){
+
+let msg=document.getElementById("msg").value.trim();
+
+if(msg=="") return;
+
+let chat=document.getElementById("chat");
+
+chat.innerHTML+=`
+<div class="user">${msg}</div>
+`;
+
+let m=msg.toLowerCase();
+
+let reply="Kripya apna prashn spasht roop se likhiye. Adhik jankari ke liye WhatsApp karein: 9229288090";
+
+if(m.includes("admission")){
+
+reply=`
+🎓 Admission ke liye aavashyak documents:
+
+✅ Passport Size Photo<br>
+✅ Signature<br>
+✅ Aadhaar Card<br>
+✅ Mobile Number<br>
+✅ Email ID<br>
+✅ 10th Marksheet<br>
+✅ 12th Marksheet<br><br>
+
+📞 Contact: 9229288090
+`;
+
+}
+
+else if(m.includes("document")){
+
+reply=`
+📄 Required Documents:
+
+✅ Aadhaar Card<br>
+✅ Photo<br>
+✅ Signature<br>
+✅ Mobile Number<br>
+✅ Email ID<br>
+✅ Marksheet
+`;
+
+}
+
+else if(m.includes("scholarship")){
+
+reply=`
+💰 Scholarship sambandhit jankari ke liye apna course aur category batayein.
+`;
+
+}
+
+else if(m.includes("result")){
+
+reply=`
+📋 Result check karwane ke liye Roll Number bhejiye.
+`;
+
+}
+
+else if(m.includes("ctet")){
+
+reply=`
+📚 CTET Form:
+
+✅ Notification: Jaldi
+✅ Online Apply
+✅ Fee Category ke anusar
+
+📞 9229288090
+`;
+
+}
+
+else if(m.includes("ssc")){
+
+reply=`
+🏢 SSC Vacancy, CGL, CHSL, MTS, GD ki latest jankari ke liye WhatsApp karein.
+
+📞 9229288090
+`;
+
+}
+
+else if(m.includes("railway")){
+
+reply=`
+🚆 Railway Vacancy ki latest jankari ke liye WhatsApp karein.
+
+📞 9229288090
+`;
+
+}
+
+chat.innerHTML+=`
+<div class="bot">${reply}</div>
+`;
+
+document.getElementById("msg").value="";
+
+chat.scrollTop=chat.scrollHeight;
+
+}
+
+</script>
+
+</body>
+</html>
